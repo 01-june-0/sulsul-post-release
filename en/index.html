@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sulsul Post — AI Writing Side Panel for Blogs &amp; SNS</title>
+<meta name="description" content="A Chrome &amp; Edge side-panel extension that drafts posts and images with the AI you are already signed in to, and fills your blog or SNS editor beside it.">
+<meta property="og:title" content="Sulsul Post — AI Writing Side Panel for Blogs &amp; SNS">
+<meta property="og:description" content="A Chrome &amp; Edge side-panel extension that drafts posts and images with the AI you are already signed in to, and fills your blog or SNS editor beside it.">
+<meta property="og:image" content="https://01-june-0.github.io/sulsul-post-release/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="../assets/icon-128.png">
+<link rel="alternate" hreflang="ko" href="https://01-june-0.github.io/sulsul-post-release/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon-128.png" alt=""><span>Sulsul Post</span><span class="sub">v0.2.0</span></a>
+    <nav class="nav">
+      <a href="../#features">Features</a>
+      <a class="opt" href="../#demo">Demo</a>
+      <a class="opt" href="../#ai">AI</a>
+      <a class="opt" href="../#safety">Safety</a>
+      <a href="../#install">Install</a>
+      <a class="keep" href="../privacy/#en">Privacy</a>
+      <a class="lang" href="../" hreflang="ko" lang="ko">KO</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/hplefpaejhjmhnnfenjfgnenknehfaic?hl=en" target="_blank" rel="noopener">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <a class="news" href="#install"><span class="tag">Release 0.2.0</span><span class="txt">Online license verification · Single-device session protection · 24h offline grace</span><span class="arr">→</span></a>
+    <h1>Draft, illustrate, and fill<br><span class="hl">right beside</span> your editor</h1>
+    <p class="lead">A Chrome &amp; Edge side-panel extension for Naver Blog, Naver Cafe, Tistory, Instagram, and Threads. It works with the <b>Gemini, ChatGPT, or Claude</b> session you are already signed in to. <b>You always publish yourself.</b></p>
+    <div class="ctas">
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/hplefpaejhjmhnnfenjfgnenknehfaic?hl=en" target="_blank" rel="noopener">Install from Chrome Web Store</a>
+      <a class="btn ghost" href="#demo">Watch 1-min Demo</a>
+      <a class="btn ghost" href="../privacy/#en">Privacy Policy</a>
+    </div>
+    <p class="req">Free extension · Chrome &amp; Edge (Chromium) · Requires a distributor-issued license key · <a href="#install">How to start</a></p>
+    <div class="facts">
+      <div><b>3</b><span>Blog platforms</span></div>
+      <div><b>2</b><span>Instagram · Threads</span></div>
+      <div><b>3</b><span>Gemini · ChatGPT · Claude</span></div>
+      <div><b>0</b><span>Auto-publish clicks</span></div>
+      <div><b>0</b><span>Extra API keys needed</span></div>
+      <div><b>24h</b><span>Offline grace period</span></div>
+    </div>
+
+    <div class="tour" id="features">
+      <div class="chips" role="tablist" aria-label="Product tour">
+        <button class="chip" role="tab" aria-selected="true" data-shot="01-connect-compose" data-cap="<b>1. Connect &amp; Compose</b> · Connect your write tab and set topic, keywords, and optional top-post research."><span class="k">01</span>Compose</button>
+        <button class="chip" role="tab" aria-selected="false" data-shot="02-draft" data-cap="<b>2. Draft &amp; Checks</b> · Review structured drafts, rewrite individual sections, and check similarity &amp; restricted words."><span class="k">02</span>Draft &amp; Check</button>
+        <button class="chip" role="tab" aria-selected="false" data-shot="03-images" data-cap="<b>3. Images &amp; Photos</b> · Generate AI images per section or attach up to 20 of your own photos and card news."><span class="k">03</span>Images</button>
+        <button class="chip" role="tab" aria-selected="false" data-shot="04-insert" data-cap="<b>4. Fill Editor</b> · Insert title, formatted body, images, and tags straight into the connected write screen."><span class="k">04</span>Insert</button>
+        <button class="chip" role="tab" aria-selected="false" data-shot="05-sns-first" data-cap="<b>5. Instagram &amp; Threads</b> · Adapt blog posts into 4:5 cards &amp; Threads series, or write directly for SNS."><span class="k">05</span>SNS</button>
+      </div>
+      <p class="tour-cap" id="tour-cap" aria-live="polite"></p>
+      <div class="window"><div class="bar"><i></i><i></i><i></i><span>Sulsul Post</span></div><img id="tour-img" data-base="../" src="../assets/screens/01-connect-compose.png" alt="Sulsul Post side panel preview" width="1280" height="800"></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="demo">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">1-Minute Walkthrough</span><h2>Stop juggling tabs.<br>Write in one place.</h2></div>
+      <p class="body">Keep your AI drafting, image prep, quality checks, and editor insertion in one calm side panel. <a href="https://www.youtube.com/watch?v=nqY2qDNHtig" target="_blank" rel="noopener">Watch on YouTube →</a></p>
+    </div>
+    <div class="video-box">
+      <iframe src="https://www.youtube-nocookie.com/embed/nqY2qDNHtig" title="Sulsul Post 1-minute demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="points">
+      <div><h3>Top-Post Research</h3><p>Reads top search results and summarizes length, subheadings, and tags; raw excerpts auto-delete after 24 hours.</p></div>
+      <div><h3>Sponsored Review Tools</h3><p>Handles campaign disclosure lines, photo captions, sponsor banners, and requirement checklists.</p></div>
+      <div><h3>Manual Mode</h3><p>Prefer no browser automation? Copy prompts and paste AI replies manually at any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="ai">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow ai">AI Connection</span><h2>Use the AI accounts<br>you already pay for.</h2></div>
+      <p class="body">No separate API billing or developer proxy needed. Sulsul Post opens your own signed-in AI web tabs in Chrome.</p>
+    </div>
+    <div class="plans">
+      <div class="plan main"><span class="when">Recommended · Text + Images</span><h3>Gemini</h3><p class="who">gemini.google.com</p><p class="cost">Full support for drafts, section images, photo enhancement, card news, and SNS adaptation, with optional temporary chat.</p><p class="ag">Drafts · Images · Photo edits · SNS</p></div>
+      <div class="plan"><span class="when">Text + Images</span><h3>ChatGPT</h3><p class="who">chatgpt.com</p><p class="cost">Supports temporary chat for text drafts and standard chat for image generation, including automatic choice-gate handling.</p><p class="ag">Drafts · Images · Photo edits · SNS</p></div>
+      <div class="plan"><span class="when">Text Only · Manual</span><h3>Claude &amp; Manual Mode</h3><p class="who">claude.ai · Copy &amp; Paste</p><p class="cost">Great for long-form Korean/English drafts and Threads series (with incognito chat option), or run completely manually.</p><p class="ag">Drafts · SNS</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="safety">
+  <div class="wrap promise">
+    <div>
+      <span class="eyebrow">Safety &amp; Privacy</span>
+      <h2>Your drafts and prompts<br>never go to our servers.</h2>
+      <p class="body">We designed Sulsul Post so your creative work stays inside your own browser profile and the AI service you chose.</p>
+      <a class="more-link" href="../privacy/#en">Read the full Privacy Policy →</a>
+    </div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Never auto-publishes</b>It fills titles, bodies, images, and tags, but never clicks Publish, Share, or Post.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg><div><b>Local-first storage</b>Drafts, versions, photos, and settings live only in <code>chrome.storage</code> and IndexedDB.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="4"/><path d="M13 12h7M17 12v3M20 12v2"/></svg><div><b>Minimal license checks</b>Only your license key (on activation), session token, and a random device ID are sent to verify single-device access.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s alt" id="install">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">Install &amp; License</span><h2>Three steps to<br>get started.</h2></div>
+      <p class="body">Sulsul Post is free, distributed to users with a license key. One key stays active on one device at a time.</p>
+    </div>
+    <div class="steps">
+      <div><p class="n">1</p><h3>Install Extension</h3><p>Click <b>Add to Chrome</b> on the Chrome Web Store and open the side panel.</p></div>
+      <div><p class="n">2</p><h3>Activate Key</h3><p>Paste your <code>SULSUL-…</code> key. Logging in on a new device automatically signs out the previous one.</p></div>
+      <div><p class="n">3</p><h3>Choose Mode &amp; Write</h3><p>Review the consent notice, pick Auto or Manual mode, and start writing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img src="../assets/icon-128.png" alt="">
+    <h2>Write faster,<br>stay in control.</h2>
+    <p>Install in seconds. You always press Publish.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/hplefpaejhjmhnnfenjfgnenknehfaic?hl=en" target="_blank" rel="noopener">Install from Chrome Web Store</a>
+      <a class="btn ghost" href="../privacy/#en">Privacy Policy</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© Sulsul Post · StellaWorks</div>
+    <div class="links">
+      <a href="../privacy/#en">Privacy Policy</a>
+      <a href="../" hreflang="ko" lang="ko">한국어</a>
+      <a href="mailto:kyocustom@gmail.com">kyocustom@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const top = document.getElementById('top');
+  const onScroll = () => top && top.classList.toggle('solid', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const chips = [...document.querySelectorAll('.chip[data-shot]')];
+  const img = document.getElementById('tour-img');
+  const cap = document.getElementById('tour-cap');
+  if (!chips.length || !img || !cap) return;
+  const base = img.dataset.base || '';
+  const select = (btn) => {
+    for (const c of chips) c.setAttribute('aria-selected', c === btn ? 'true' : 'false');
+    img.src = base + 'assets/screens/' + btn.dataset.shot + '.png';
+    cap.innerHTML = btn.dataset.cap || '';
+  };
+  for (const btn of chips) btn.addEventListener('click', () => select(btn));
+  select(chips[0]);
+})();
+</script>
+</body>
+</html>

@@ -3,33 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>술술포스팅 (Sulsul Post)</title>
-<meta name="description" content="블로그·SNS AI 글쓰기 브라우저 확장 / An AI writing side panel for blogs and SNS">
-<style>
-:root { color-scheme: light dark; --bg: #ffffff; --fg: #1d2330; --muted: #687082; --line: #e3e6eb; --brand: #3a5bd9; --code: #f1f3f5; }
-@media (prefers-color-scheme: dark) { :root { --bg: #14171d; --fg: #e7eaf0; --muted: #9aa3b5; --line: #2e3442; --brand: #7b93ff; --code: #242934; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', Pretendard, 'Malgun Gothic', 'Segoe UI', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
-main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-h1 { font-size: 1.6rem; line-height: 1.35; margin: 0 0 8px; }
-h2 { font-size: 1.3rem; margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-h3 { font-size: 1.05rem; margin: 28px 0 6px; }
-p, ul { margin: 8px 0; }
-ul { padding-left: 22px; }
-li { margin: 4px 0; }
-a { color: var(--brand); }
-code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
-nav, .muted { color: var(--muted); font-size: 0.95rem; }
-nav a { margin-right: 4px; }
-</style>
+<title>술술포스팅 (Sulsul Post) — 블로그·SNS AI 글쓰기 사이드 패널</title>
+<meta name="description" content="네이버 블로그·카페, 티스토리 글쓰기 창 옆에서 Gemini·ChatGPT·Claude로 초안과 이미지를 만들어 채워 주는 브라우저 확장. 발행은 항상 사용자가 직접 합니다.">
+<meta property="og:title" content="술술포스팅 (Sulsul Post) — 블로그·SNS AI 글쓰기 사이드 패널">
+<meta property="og:description" content="네이버 블로그·카페, 티스토리 글쓰기 창 옆에서 Gemini·ChatGPT·Claude로 초안과 이미지를 만들어 채워 주는 브라우저 확장. 발행은 항상 사용자가 직접 합니다.">
+<meta property="og:image" content="https://01-june-0.github.io/sulsul-post-release/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="assets/icon-128.png">
+<link rel="alternate" hreflang="en" href="https://01-june-0.github.io/sulsul-post-release/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-128.png" alt=""><span>술술포스팅</span><span class="sub">v0.2.0</span></a>
+    <nav class="nav">
+      <a href="./#features">기능</a>
+      <a class="opt" href="./#demo">시연 영상</a>
+      <a class="opt" href="./#ai">AI 연결</a>
+      <a class="opt" href="./#safety">안전장치</a>
+      <a href="./#install">설치 안내</a>
+      <a class="keep" href="privacy/">개인정보 처리방침</a>
+      <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/hplefpaejhjmhnnfenjfgnenknehfaic?hl=ko" target="_blank" rel="noopener">Chrome에 추가</a>
+    </nav>
+  </div>
+</header>
 <main>
-<h1>술술포스팅 <span lang="en">(Sulsul Post)</span></h1>
-<p>네이버 블로그·카페와 티스토리 글쓰기 화면 옆에서, 로그인해 둔 AI(Gemini·ChatGPT·Claude)로 초안과 이미지를 만들어 작성창에 넣어 주는 브라우저 확장입니다. 발행은 항상 사용자가 직접 합니다.</p>
-<p lang="en">A browser extension that drafts posts and images with the AI you are already signed in to, and fills your blog's write screen beside it. You always publish yourself.</p>
-<ul><li><a href="privacy/">개인정보 처리방침 / Privacy Policy</a></li></ul>
-<p class="muted">이 사이트에는 처리방침과, 확장이 받아 쓰는 서명된 사이트 구조 설정 파일(<code>selectors/v1/</code>)만 있습니다. / This site holds the privacy policy and the signed site-structure files the extension reads.</p>
+<section class="hero">
+  <div class="wrap">
+    <a class="news" href="#install"><span class="tag">새 버전 0.2.0</span><span class="txt">온라인 라이선스 검증 · 단일 기기 자동 세션 보호 · 24시간 오프라인 유예</span><span class="arr">→</span></a>
+    <h1>글쓰기 창 옆에서,<br><span class="hl">초안부터 이미지까지</span> 술술</h1>
+    <p class="lead">네이버 블로그·카페와 티스토리 글쓰기 화면 옆에 두고 쓰는 브라우저 확장입니다. 이미 로그인해 둔 <b>Gemini · ChatGPT · Claude</b>로 초안과 이미지를 만들고 작성창에 넣어 드립니다. <b>발행은 항상 사용자가 직접 합니다.</b></p>
+    <div class="ctas">
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/hplefpaejhjmhnnfenjfgnenknehfaic?hl=ko" target="_blank" rel="noopener">Chrome 웹 스토어에서 설치</a>
+      <a class="btn ghost" href="#demo">1분 시연 영상</a>
+      <a class="btn ghost" href="privacy/">개인정보 처리방침</a>
+    </div>
+    <p class="req">무료 확장 · Chrome · Edge(Chromium) · 배포자가 발급한 라이선스 키 필요 · <a href="#install">사용 방법 보기</a></p>
+    <div class="facts">
+      <div><b>3곳</b><span>블로그 · 카페 · 티스토리</span></div>
+      <div><b>2곳</b><span>인스타그램 · Threads</span></div>
+      <div><b>3개</b><span>Gemini · ChatGPT · Claude</span></div>
+      <div><b>0회</b><span>자동 발행·공유</span></div>
+      <div><b>0개</b><span>따로 발급할 API 키</span></div>
+      <div><b>24시간</b><span>오프라인 유예</span></div>
+    </div>
+
+    <div class="tour" id="features">
+      <div class="chips" role="tablist" aria-label="화면 둘러보기">
+        <button class="chip" role="tab" aria-selected="true" data-shot="01-connect-compose" data-cap="<b>① 창 연결 &amp; 작성 정보</b> · 네이버 블로그·카페·티스토리 탭을 연결하고 주제·핵심 키워드·상위 글 참고를 정합니다."><span class="k">01</span>작성 정보</button>
+        <button class="chip" role="tab" aria-selected="false" data-shot="02-draft" data-cap="<b>② 초안 &amp; 유사도·주의 표현</b> · 구조화된 초안을 받고 문단별 피드백, 유사도 검사, 주의 표현까지 한눈에 점검합니다."><span class="k">02</span>초안 · 점검</button>
+        <button class="chip" role="tab" aria-selected="false" data-shot="03-images" data-cap="<b>③ 이미지 &amp; 내 사진 가공</b> · 섹션별 AI 이미지 생성은 물론, 내 사진을 첨부해 다듬거나 카드뉴스로 만들 수 있습니다."><span class="k">03</span>이미지 · 사진</button>
+        <button class="chip" role="tab" aria-selected="false" data-shot="04-insert" data-cap="<b>④ 작성창에 넣기</b> · 제목·본문·소제목·이미지·태그까지 열어 둔 글쓰기 화면에 채워 넣습니다. 발행은 직접 누르세요."><span class="k">04</span>글쓰기 입력</button>
+        <button class="chip" role="tab" aria-selected="false" data-shot="05-sns-first" data-cap="<b>⑤ 인스타그램 · Threads</b> · 블로그 글에서 SNS용 글과 4:5 이미지를 옮기거나, SNS 게시물을 바로 쓸 수 있습니다."><span class="k">05</span>SNS 바로 쓰기</button>
+      </div>
+      <p class="tour-cap" id="tour-cap" aria-live="polite"></p>
+      <div class="window"><div class="bar"><i></i><i></i><i></i><span>술술포스팅 (Sulsul Post)</span></div><img id="tour-img" data-base="" src="assets/screens/01-connect-compose.png" alt="술술포스팅 화면" width="1280" height="800"></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="demo">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">1분 둘러보기</span><h2>탭을 오가지 말고<br>옆에서 바로 끝내세요.</h2></div>
+      <p class="body">검색, 프롬프트 복사, 이미지 저장, 글쓰기 창 붙여넣기를 따로 하던 과정을 사이드 패널 하나로 줄였습니다. <a href="https://www.youtube.com/watch?v=nqY2qDNHtig" target="_blank" rel="noopener">YouTube에서 크게 보기 →</a></p>
+    </div>
+    <div class="video-box">
+      <iframe src="https://www.youtube-nocookie.com/embed/nqY2qDNHtig" title="술술포스팅 1분 소개 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="points">
+      <div><h3>상위 글 참고</h3><p>네이버 검색 결과와 상위 블로그 글을 읽어 글자 수·소제목 흐름을 요약한 뒤 초안에 반영합니다.</p></div>
+      <div><h3>내 사진 · 체험단 후기</h3><p>사진 최대 20장을 첨부해 위치에 맞게 배치하고, 대가 표기 문구·스폰서 배너·가이드 점검까지 챙깁니다.</p></div>
+      <div><h3>수동 모드 지원</h3><p>자동 입력을 쓰지 않고 프롬프트만 복사해 AI 답변을 붙여넣는 수동 모드도 언제든 고를 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="workflow">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow blue">주요 기능</span><h2>블로그부터 SNS까지<br>실제 글쓰기 흐름 그대로.</h2></div>
+      <p class="body">초안을 만들고 끝나는 도구가 아니라, 이미지 준비·주의 표현 다듬기·편집기 입력·SNS 확장까지 이어집니다.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="fcard"><span class="tag">01 리서치</span><h3>상위 글 구조 요약</h3><p>네이버 검색 상위 글의 글자 수·자주 나오는 소제목·태그를 정리합니다. 본문 발췌는 24시간 뒤 자동 삭제됩니다.</p></div>
+      <div class="fcard"><span class="tag g">02 이미지</span><h3>AI 이미지 · 내 사진</h3><p>섹션별 AI 이미지 생성, 구글·네이버·공유마당 이미지 찾기, 내 사진 AI 보정 및 카드뉴스 제작을 지원합니다.</p></div>
+      <div class="fcard"><span class="tag v">03 체험단</span><h3>체험단 후기 가이드</h3><p>플랫폼별 대가 표기 문구, 사진 설명 칸 입력, 스폰서 배너와 필수 키워드·분량 체크리스트를 제공합니다.</p></div>
+      <div class="fcard"><span class="tag">04 품질 점검</span><h3>유사도 · 주의 표현</h3><p>참고 글과의 8-gram 유사도를 검사하고, 금칙어·과장 표현·내 맞춤 단어를 초안에서 바로 고칩니다.</p></div>
+      <div class="fcard"><span class="tag g">05 멀티 입력</span><h3>블로그 · 카페 · 티스토리</h3><p>연결한 글쓰기 창에 제목·본문 서식·이미지·태그를 넣습니다. 네이버 블로그 임시저장 옵션만 선택할 수 있습니다.</p></div>
+      <div class="fcard"><span class="tag v">06 SNS</span><h3>인스타그램 · Threads</h3><p>완성한 블로그 글로 인스타 캡션·4:5 이미지·Threads 연속 글을 만들거나, 처음부터 SNS 글을 작성합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="ai">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow ai">AI 연결</span><h2>쓰던 AI 로그인을<br>그대로 사용합니다.</h2></div>
+      <p class="body">API 키를 새로 발급받거나 별도 크레딧을 충전하지 않아도 됩니다. 브라우저에 이미 로그인해 둔 AI 웹 화면을 그대로 활용합니다.</p>
+    </div>
+    <div class="plans">
+      <div class="plan main"><span class="when">추천 · 글 + 이미지</span><h3>Gemini</h3><p class="who">gemini.google.com</p><p class="cost">초안 작성부터 섹션별 이미지 생성, 내 사진 다듬기·카드뉴스까지 <b>가장 고르게 지원</b>합니다. 임시 채팅 전송도 켤 수 있습니다.</p><p class="ag">지원: 초안 · 이미지 · 사진 가공 · SNS</p></div>
+      <div class="plan"><span class="when">글 + 이미지</span><h3>ChatGPT</h3><p class="who">chatgpt.com</p><p class="cost">텍스트 초안은 임시 채팅으로 보낼 수 있고, 이미지는 일반 대화에서 생성해 가져옵니다. 비교 화면 회수도 자동 처리합니다.</p><p class="ag">지원: 초안 · 이미지 · 사진 가공 · SNS</p></div>
+      <div class="plan"><span class="when">글 전용 · 수동 모드</span><h3>Claude &amp; 수동 모드</h3><p class="who">claude.ai · 직접 복사/붙여넣기</p><p class="cost">Claude는 시크릿 채팅을 포함해 글 초안·SNS 작성에 특화되어 있습니다. 자동화 없이 <b>수동 모드</b>만 쓸 수도 있습니다.</p><p class="ag">지원: 초안 · SNS (이미지는 Gemini/ChatGPT)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="safety">
+  <div class="wrap promise">
+    <div>
+      <span class="eyebrow">안전과 개인정보</span>
+      <h2>글 내용과 AI 대화는<br>개발자 서버로 가지 않습니다.</h2>
+      <p class="body">무엇이 내 기기에 남고 무엇이 밖으로 나가는지 투명하게 공개합니다. 모든 발행 버튼은 사용자가 직접 누릅니다.</p>
+      <a class="more-link" href="privacy/">개인정보 처리방침 전문 보기 →</a>
+    </div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>자동 발행·공유 절대 금지</b>블로그·카페·티스토리·인스타그램·Threads의 발행/게시 버튼은 절대 누르지 않습니다.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg><div><b>작성 데이터는 이 기기에만</b>초안·버전 기록·사진·이미지는 브라우저 저장소(<code>chrome.storage</code>, IndexedDB)에만 보관됩니다.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="4"/><path d="M13 12h7M17 12v3M20 12v2"/></svg><div><b>최소 권한 · 온라인 라이선스</b>비밀번호나 방문 기록은 읽지 않습니다. 라이선스 검증에는 키(활성화 시)·세션 토큰·무작위 기기 ID만 사용합니다.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="install">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">설치 · 라이선스</span><h2>설치 후 라이선스 키를<br>넣으면 바로 시작합니다.</h2></div>
+      <p class="body">확장은 무료로 배포되지만 배포자가 라이선스 키를 발급한 분만 사용할 수 있습니다. 한 키는 한 번에 한 기기에서 활성화됩니다.</p>
+    </div>
+    <div class="steps">
+      <div><p class="n">1</p><h3>Chrome 웹 스토어 설치</h3><p>Chrome 또는 Edge에서 <b>Chrome에 추가</b>를 눌러 설치한 뒤 사이드 패널을 엽니다.</p></div>
+      <div><p class="n">2</p><h3>라이선스 키 입력</h3><p>배포자에게 받은 <code>SULSUL-…</code> 키를 붙여 넣습니다. 다른 기기에서 새로 로그인하면 이전 기기는 자동 해제됩니다.</p></div>
+      <div><p class="n">3</p><h3>안내 동의 &amp; AI 확인</h3><p>이용 안내를 확인하고 <b>자동 모드</b> 또는 <b>수동 모드</b>를 고른 뒤 AI 로그인 상태를 점검하면 끝입니다.</p></div>
+    </div>
+    <div class="panel-wrap">
+      <h3>라이선스 &amp; 문의 안내</h3>
+      <p>라이선스 키 발급·변경·폐기 문의나 버그 제보는 <a href="mailto:kyocustom@gmail.com">kyocustom@gmail.com</a> 으로 연락해 주세요. 이 기기에서 키를 지우려면 확장 내 <b>설정 → 라이선스 → 이 기기에서 키 지우기</b>를 누르면 됩니다.</p>
+      <div class="meta"><span>무료 배포 · 결제 없음</span><span>단일 기기 자동 세션 보호</span><span>일시적 오프라인 24시간 유예</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img src="assets/icon-128.png" alt="">
+    <h2>오늘 쓸 글부터<br>술술 써 보세요.</h2>
+    <p>설치 몇 초, 작성은 더 가볍게. 발행은 언제나 직접.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/hplefpaejhjmhnnfenjfgnenknehfaic?hl=ko" target="_blank" rel="noopener">Chrome 웹 스토어에서 설치</a>
+      <a class="btn ghost" href="privacy/">개인정보 처리방침</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>© Sulsul Post (술술포스팅) · StellaWorks</div>
+    <div class="links">
+      <a href="privacy/">개인정보 처리방침</a>
+      <a href="en/" hreflang="en" lang="en">English</a>
+      <a href="mailto:kyocustom@gmail.com">kyocustom@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const top = document.getElementById('top');
+  const onScroll = () => top && top.classList.toggle('solid', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const chips = [...document.querySelectorAll('.chip[data-shot]')];
+  const img = document.getElementById('tour-img');
+  const cap = document.getElementById('tour-cap');
+  if (!chips.length || !img || !cap) return;
+  const base = img.dataset.base || '';
+  const select = (btn) => {
+    for (const c of chips) c.setAttribute('aria-selected', c === btn ? 'true' : 'false');
+    img.src = base + 'assets/screens/' + btn.dataset.shot + '.png';
+    cap.innerHTML = btn.dataset.cap || '';
+  };
+  for (const btn of chips) btn.addEventListener('click', () => select(btn));
+  select(chips[0]);
+})();
+</script>
 </body>
 </html>
